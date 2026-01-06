@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <title>Daftar User - Rust App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+</head>
+
+<body>
+    <h1>Manajemen User (Rust + Actix + SQLx)</h1>
+
+    <div style="background: #f0f0f0; padding: 20px; border-radius: 8px;">
+        <h3>Tambah / Edit User</h3>
+        <form action="/users" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="email" name="email" placeholder="Email">
+            <input type="text" name="phone" placeholder="Phone">
+            <button type="submit">Simpan</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h3>Daftar Pengguna</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Created At</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email | default(value="-") }}</td>
+                <td>{{ user.phone | default(value="-") }}</td>
+                <td>{{ user.created_at }}</td>
+                <td>
+                    <form action="/users/{{ user.id }}/delete" method="POST" style="display:inline;">
+                        <button type="submit" style="background-color: red;">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>
